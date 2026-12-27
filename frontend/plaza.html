@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智能体广场 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="plaza">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>智能体广场</h2>
+          <span class="sub">5 个分工明确的智能体，任选一位并肩作战；也可以开启自动调度，让调度官按问题路由</span>
+        </div>
+
+        <div id="grid" class="agent-grid">
+          <div class="card"><span class="muted">正在加载智能体…</span></div>
+        </div>
+
+        <div class="card tight" style="margin-top:18px">
+          <div class="spread" style="flex-wrap:wrap">
+            <div style="max-width:720px">
+              <b>自动调度官</b>
+              <span class="muted small">&nbsp;开启后按关键词自动路由：规划→督学规划官；错题→错题分析师；面试→模拟面试官；算法/复杂度→竞赛教练；其余→课程答疑师。</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="autoBtn" type="button">让调度官接管 →</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:18px">
+          <a class="btn btn-ghost btn-sm" href="admin.html">⚙️ 智能体配置（新增/编辑智能体）</a>
+          <a class="btn btn-ghost btn-sm" href="plan.html">🗓️ 我的学习计划</a>
+          <a class="btn btn-ghost btn-sm" href="dashboard.html">📊 数据看板</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/plaza.js"></script>
+</body>
+</html>

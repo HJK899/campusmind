@@ -1,0 +1,40 @@
+# 本地 / 云服务器一键拉起：app（FastAPI，8000）+ db（MySQL 8.0，自动导入 sql 三个脚本）
+# 用法：LLM_API_KEY=sk-xxx docker compose up --build -d   →  http://localhost:8000
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: campusmind_root
+      MYSQL_DATABASE: campusmind
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pcampusmind_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: campusmind_root
+      DB_NAME: campusmind
+      LLM_API_BASE: https://dashscope.aliyuncs.com/compatible-mode/v1
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen-plus}
+      JWT_SECRET: ${JWT_SECRET:-please_change_me}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

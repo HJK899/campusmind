@@ -1,0 +1,10 @@
+**/__pycache__
+**/*.pyc
+**/*.log
+*.pid
+*.zip
+backend/.env
+.env
+.git
+.gitignore
+docker-compose.yml

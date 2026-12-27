@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智能体配置 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>智能体配置</h2>
+          <span class="sub">阶段 3 · 新增 / 编辑智能体：名称、标签、系统 Prompt、职责、启用状态、温度与排序</span>
+        </div>
+
+        <div class="card" style="padding:8px 6px 6px">
+          <table class="table">
+            <thead>
+              <tr><th style="width:56px">ID</th><th>名称</th><th>role</th><th>标签</th><th style="width:70px">排序</th><th style="width:70px">状态</th><th style="width:92px">操作</th></tr>
+            </thead>
+            <tbody id="rows">
+              <tr><td colspan="7" class="muted">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-primary" id="newBtn" type="button">＋ 新建智能体</button>
+          <a class="btn btn-ghost" href="plaza.html">← 回智能体广场</a>
+          <span class="small muted">停用的智能体会从广场列表隐藏，但仍保留在库中，可随时重新启用。</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-mask hidden" id="editMask">
+    <div class="modal">
+      <h3 id="editTitle">编辑智能体</h3>
+      <form id="editForm">
+        <div class="grid cols-2">
+          <div class="field"><label>名称 *</label><input class="input" id="eName" /></div>
+          <div class="field"><label>角色标识 role *（小写英文）</label><input class="input" id="eRole" placeholder="如 tutor2" /></div>
+        </div>
+        <div class="field"><label>标签（逗号分隔）</label><input class="input" id="eTags" placeholder="如 概念讲解,作业答疑" /></div>
+        <div class="field"><label>职责描述</label><input class="input" id="eDesc" /></div>
+        <div class="field"><label>系统 Prompt（可使用 {scene} {level} {goal} {weak_points} 占位符）</label>
+          <textarea id="ePrompt" style="min-height:150px"></textarea>
+        </div>
+        <div class="grid cols-3">
+          <div class="field"><label>温度 temperature</label><input class="input" id="eTemp" type="number" step="0.1" min="0" max="2" value="0.7" /></div>
+          <div class="field"><label>排序号</label><input class="input" id="eSort" type="number" value="99" /></div>
+          <div class="field"><label>状态</label>
+            <select id="eEnabled"><option value="1">启用</option><option value="0">停用</option></select>
+          </div>
+        </div>
+        <div class="row" style="justify-content:flex-end;margin-top:8px">
+          <button class="btn" type="button" id="eCancel">取消</button>
+          <button class="btn btn-primary" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/admin.js"></script>
+</body>
+</html>

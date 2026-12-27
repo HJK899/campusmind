@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>模拟面试 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="interview">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>模拟面试</h2>
+          <span class="sub">一次一个问题、连续追问 3 轮；结束后给出 准确性 / 逻辑性 / 表达 / 深度 四维评分与改进清单</span>
+        </div>
+
+        <div class="card" id="setupCard" style="margin-bottom:16px">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+            <div class="row">
+              <label class="small muted" for="dirSel">面试方向</label>
+              <select id="dirSel" style="width:170px"></select>
+              <button class="btn btn-primary" id="startBtn" type="button">开始面试</button>
+            </div>
+            <span class="small muted">也可以先回工作台练一练，再来这里模考</span>
+          </div>
+        </div>
+
+        <div class="card stack hidden" id="chatCard">
+          <div class="messages" id="ivMessages" style="height:340px;max-height:46vh"></div>
+          <div class="composer">
+            <textarea id="ivInput" placeholder="用你自己的话回答，越具体越好（会给追问埋点）"></textarea>
+            <button class="btn btn-primary" id="ivSend" type="button">提交回答</button>
+          </div>
+          <div class="small muted" id="ivProgress"></div>
+        </div>
+
+        <div id="resultArea" style="margin-top:16px"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/echarts.min.js" onerror="this.remove()"></script>
+  <script>window.echarts || document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"><\/script>');</script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/interview.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>能力测评 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="assessment">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>能力测评</h2>
+          <span class="sub">按薄弱点优先出题（每轮 5 题）→ 提交批改 → 自动回写能力画像与看板</span>
+        </div>
+
+        <div class="card" id="introCard">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <b>选择测评类型</b>
+              <div class="small muted" style="margin-top:4px">诊断测评用于摸底；阶段小测用于检验近期学习效果。题目会优先覆盖你画像里的薄弱点。</div>
+            </div>
+            <div class="row">
+              <select id="typeSel" style="width:150px">
+                <option value="diagnosis">诊断测评</option>
+                <option value="quiz">阶段小测</option>
+              </select>
+              <button class="btn btn-primary" id="startBtn" type="button">开始测评</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizArea" class="stack" style="margin-top:16px"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/assessment.js"></script>
+</body>
+</html>

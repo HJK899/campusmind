@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>对话工作台 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="workspace">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>对话工作台</h2>
+          <span class="sub">顶部是当前智能体身份卡；回复下方可以「加入错题」「来道同类题」「加入计划」</span>
+        </div>
+
+        <div class="ws-grid">
+          <section class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="id-card" id="idCard"></div>
+            <div class="row" style="justify-content:space-between">
+              <label class="switch" title="开启后由调度官按问题自动路由智能体">
+                <input type="checkbox" id="autoRoute" />
+                <span class="track"></span>
+                <span>自动调度</span>
+              </label>
+              <div class="row">
+                <button class="btn btn-sm" id="newChat" type="button">＋ 新对话</button>
+                <a class="btn btn-sm" href="plaza.html">切换智能体</a>
+              </div>
+            </div>
+            <div class="messages" id="messages"></div>
+            <div class="composer">
+              <textarea id="input" placeholder="描述你的问题，Enter 发送，Shift+Enter 换行"></textarea>
+              <button class="btn btn-primary" id="sendBtn" type="button">发送</button>
+            </div>
+          </section>
+
+          <aside class="side-panel">
+            <div class="card tight">
+              <div class="spread"><b style="font-size:13px">学习资料库 · RAG</b><a class="small" href="knowledge.html">管理 →</a></div>
+              <div id="kbList" class="muted small" style="margin-top:8px;line-height:1.9">加载中…</div>
+            </div>
+            <div class="card tight">
+              <div class="spread"><b style="font-size:13px">能力画像</b><a class="small" href="dashboard.html">看板 →</a></div>
+              <div class="small muted" style="margin-top:6px">薄弱点</div>
+              <div id="weakBox" class="chips" style="margin-top:6px"></div>
+              <div class="small muted" style="margin-top:10px">优势点</div>
+              <div id="strongBox" class="chips" style="margin-top:6px"></div>
+            </div>
+            <div class="card tight">
+              <b style="font-size:13px">快捷提问</b>
+              <div class="chips" id="quick" style="margin-top:8px"></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/workspace.js"></script>
+</body>
+</html>

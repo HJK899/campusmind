@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据看板 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>数据看板</h2>
+          <span class="sub">数据来自后端聚合（对话/测评/错题/任务），不是前端写死的示例</span>
+        </div>
+
+        <div id="hint" class="alert warn hidden" style="margin-bottom:14px"></div>
+
+        <div class="grid cols-4">
+          <div class="card stat-card"><div class="stat-num" id="sCompletion">—</div><div class="stat-label">计划完成率</div></div>
+          <div class="card stat-card"><div class="stat-num" id="sPractice">—</div><div class="stat-label">近 7 天练习量（对话 + 测评）</div></div>
+          <div class="card stat-card"><div class="stat-num" id="sWrong">—</div><div class="stat-label">近 7 天新增错题</div></div>
+          <div class="card stat-card"><div class="stat-num" id="sRadar">—</div><div class="stat-label">能力雷达均分</div></div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:16px">
+          <section class="card">
+            <div class="spread"><b>能力雷达</b><span class="small muted">概念 · 逻辑 · 计算 · 表达</span></div>
+            <div class="chart" id="radarChart"></div>
+          </section>
+          <section class="card">
+            <div class="spread"><b>近 7 天趋势</b><span class="small muted">练习量 vs 错题</span></div>
+            <div class="chart" id="trendChart"></div>
+          </section>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:16px">
+          <section class="card">
+            <b>薄弱点</b>
+            <div class="chips" id="weakChips" style="margin-top:10px"></div>
+          </section>
+          <section class="card">
+            <b>优势点</b>
+            <div class="chips" id="strongChips" style="margin-top:10px"></div>
+          </section>
+        </div>
+
+        <div class="row" style="margin-top:16px">
+          <a class="btn btn-primary btn-sm" href="assessment.html">🧪 去做一轮测评</a>
+          <a class="btn btn-sm" href="plan.html">🗓️ 去计划页打卡</a>
+          <a class="btn btn-sm" href="wrongbook.html">📕 去错题本归因</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/echarts.min.js" onerror="this.remove()"></script>
+  <script>window.echarts || document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"><\/script>');</script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

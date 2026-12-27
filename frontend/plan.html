@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学习计划 · CampusMind</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="plan">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <h2>学习计划</h2>
+          <span class="sub">把目标变成可打卡的任务清单：优先级 · 预计时长 · 截止日 · 完成率</span>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="row" style="align-items:flex-end;gap:12px">
+            <div class="field" style="flex:1;min-width:240px;margin-bottom:0">
+              <label for="genGoal">学习目标（由督学规划官拆成 7 天任务）</label>
+              <input class="input" id="genGoal" placeholder="例如：准备算法竞赛，掌握常见图论与动态规划" />
+            </div>
+            <button class="btn btn-primary" id="genBtn" type="button">🪄 让规划官生成计划</button>
+            <button class="btn" id="toggleCreate" type="button">＋ 手动新建计划</button>
+          </div>
+          <form id="createForm" class="hidden" style="margin-top:14px">
+            <div class="grid cols-3">
+              <div class="field"><label>计划标题</label><input class="input" id="newTitle" placeholder="如：期末冲刺三周计划" /></div>
+              <div class="field"><label>里程碑</label><input class="input" id="newMilestone" placeholder="如：3 周内完成高数复习" /></div>
+              <div class="field"><label>开始 / 截止</label>
+                <div class="row" style="gap:8px;flex-wrap:nowrap">
+                  <input class="input" id="newStart" type="date" />
+                  <input class="input" id="newEnd" type="date" />
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">创建计划</button>
+          </form>
+        </div>
+
+        <div id="plans" class="stack">
+          <div class="card"><span class="muted">正在加载学习计划…</span></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pages/plan.js"></script>
+</body>
+</html>
