@@ -55,6 +55,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def _allow_embedding(request, call_next):
+    """允许第三方站点（如比赛作品展示页）用 iframe 嵌入本站：显式放行 frame-ancestors，并清掉 X-Frame-Options。"""
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = "frame-ancestors *"
+    response.headers.pop("X-Frame-Options", None)
+    return response
+
 for router in (
     auth_router.router,
     agents_router.router,
