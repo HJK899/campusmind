@@ -5,7 +5,27 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from .config import settings
 
-engine = create_engine(settings.db_url, pool_pre_ping=True, pool_recycle=3600, echo=False)
+def _ssl_kwargs() -> dict:
+    """托管型 MySQL 强制 TLS 时（DB_SSL=1）给 PyMySQL 补 SSL 参数；未开启时返回空，行为与本地一致。"""
+    mode = (settings.DB_SSL or "").strip().lower()
+    if mode in ("", "0", "false", "no", "off", "disable"):
+        return {}
+    kw = {"ssl_verify_cert": bool(settings.DB_SSL_VERIFY_CERT)}
+    if settings.DB_SSL_CA:
+        kw["ssl_ca"] = settings.DB_SSL_CA
+    kw["ssl_verify_identity"] = mode in ("verify_identity", "verify-identity", "verify")
+    return kw
+
+
+_SSL_KWARGS = _ssl_kwargs()
+
+engine = create_engine(
+    settings.db_url,
+    pool_pre_ping=True,
+    pool_recycle=3600,
+    echo=False,
+    connect_args=dict(_SSL_KWARGS),
+)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 Base = declarative_base()
 
@@ -26,6 +46,7 @@ def ensure_database() -> None:
         user=settings.DB_USER,
         password=settings.DB_PASSWORD,
         charset="utf8mb4",
+        **_SSL_KWARGS,
     )
     try:
         with conn.cursor() as cur:

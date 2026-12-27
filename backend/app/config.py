@@ -22,6 +22,13 @@ class Settings:
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "campusmind")
+    # 托管型 MySQL（TiDB Cloud Serverless / Aiven MySQL 等）常强制 TLS：
+    # DB_SSL=1 打开加密连接；DB_SSL_CA 可选传 CA 文件路径；DB_SSL_VERIFY_CERT=0 可关闭证书校验
+    DB_SSL = os.getenv("DB_SSL", "").strip()
+    DB_SSL_CA = os.getenv("DB_SSL_CA", "").strip()
+    DB_SSL_VERIFY_CERT = os.getenv("DB_SSL_VERIFY_CERT", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
 
     LLM_API_BASE = os.getenv("LLM_API_BASE", "https://dashscope.aliyuncs.com/compatible-mode/v1")
     # 优先读 LLM_API_KEY；为空时回退读百炼惯例的 DASHSCOPE_API_KEY（环境变量或 .env 均可）

@@ -21,6 +21,12 @@ services:
         sync: false
       - key: DB_NAME
         value: campusmind
+      - key: DB_SSL
+        value: "1"
+      - key: DB_SSL_CA
+        sync: false
+      - key: DB_SSL_VERIFY_CERT
+        value: "1"
       - key: LLM_API_BASE
         value: https://dashscope.aliyuncs.com/compatible-mode/v1
       - key: LLM_MODEL

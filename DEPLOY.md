@@ -35,6 +35,8 @@ git push -u origin main
 | `DB_HOST` / `DB_PORT` | MySQL 地址与端口 | `xxx.mysql.xxx` / `4000` |
 | `DB_USER` / `DB_PASSWORD` | MySQL 账号口令 | — |
 | `DB_NAME` | 数据库名 | `campusmind` |
+| `DB_SSL` / `DB_SSL_CA` | 托管库强制 TLS 时置 `1`（CA 路径可选） | `1` / 留空 |
+| `DB_SSL_VERIFY_CERT` | 是否校验服务端证书，证书链对不上时可置 `0` | `1` |
 | `LLM_API_BASE` | 百炼 OpenAI 兼容地址 | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
 | `LLM_API_KEY` | 百炼 Key（留空=mock 模式） | `sk-...` |
 | `LLM_MODEL` | 模型 | `qwen-plus` |
